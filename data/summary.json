@@ -1,0 +1,734 @@
+{
+  "generated_at": "2026-12-11T14:30:57.411Z",
+  "attribution": "Data by CoinGecko API",
+  "alive_threshold_usd": 1000,
+  "methodology": "Cross-sectional age-band proxy: pools created 24–48h / 168–192h / 720–744h ago sampled today via CoinGecko megafilter pool_created_hour filters; survival = share still holding >= $1,000 reserve. Different pools per band (not the same cohort followed over time); denominator is pools returned by the API (delisted pools missing => upper bound). Repeated snapshots make it longitudinal.",
+  "sample": {
+    "records_total": 1118,
+    "records_latest_per_pool_band": 1118,
+    "unique_pools": 1118,
+    "snapshot_ts_range": [
+      "2026-12-11T14:08:45.209Z",
+      "2026-12-11T14:29:58.855Z"
+    ]
+  },
+  "bands": {
+    "fresh": {
+      "label": "Fresh (<1h)",
+      "n": 312,
+      "alive_ge_1000": 182,
+      "survival_pct": 58.3,
+      "survival_ci95": [
+        52.8,
+        63.7
+      ],
+      "ge_100_pct": 83,
+      "ge_5000_pct": 7.7,
+      "active_h24_pct": 100,
+      "zero_reserve_pct": 2.6,
+      "median_reserve_usd": 1267.85,
+      "created_range": [
+        "2026-12-11T13:54:06Z",
+        "2026-12-11T14:29:52Z"
+      ],
+      "pages_sampled": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34
+      ],
+      "by_dex": {
+        "meteora": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            79.3
+          ],
+          "ge_100_pct": 0,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 4
+        },
+        "meteora-damm-v2": {
+          "category": "amm",
+          "n": 12,
+          "alive_ge_1000": 1,
+          "survival_pct": 8.3,
+          "survival_ci95": [
+            1.5,
+            35.4
+          ],
+          "ge_100_pct": 8.3,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.43
+        },
+        "meteora-dbc": {
+          "category": "launchpad",
+          "n": 8,
+          "alive_ge_1000": 3,
+          "survival_pct": 37.5,
+          "survival_ci95": [
+            13.7,
+            69.4
+          ],
+          "ge_100_pct": 37.5,
+          "ge_5000_pct": 12.5,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 62.5,
+          "median_reserve_usd": 0
+        },
+        "moonshot": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 5013.08
+        },
+        "pump-fun": {
+          "category": "launchpad",
+          "n": 260,
+          "alive_ge_1000": 159,
+          "survival_pct": 61.2,
+          "survival_ci95": [
+            55.1,
+            66.9
+          ],
+          "ge_100_pct": 90,
+          "ge_5000_pct": 2.7,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0.8,
+          "median_reserve_usd": 1268.71
+        },
+        "pumpswap": {
+          "category": "amm",
+          "n": 25,
+          "alive_ge_1000": 15,
+          "survival_pct": 60,
+          "survival_ci95": [
+            40.7,
+            76.6
+          ],
+          "ge_100_pct": 60,
+          "ge_5000_pct": 60,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 4,
+          "median_reserve_usd": 12235.92
+        },
+        "raydium": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            79.3
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 122.91
+        },
+        "raydium-launchlab": {
+          "category": "launchpad",
+          "n": 4,
+          "alive_ge_1000": 3,
+          "survival_pct": 75,
+          "survival_ci95": [
+            30.1,
+            95.4
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 1572.8
+        }
+      }
+    },
+    "d1": {
+      "label": "Day 1",
+      "n": 320,
+      "alive_ge_1000": 175,
+      "survival_pct": 54.7,
+      "survival_ci95": [
+        49.2,
+        60.1
+      ],
+      "ge_100_pct": 78.4,
+      "ge_5000_pct": 2.5,
+      "active_h24_pct": 75.6,
+      "zero_reserve_pct": 3.4,
+      "median_reserve_usd": 1266.24,
+      "created_range": [
+        "2026-12-10T14:00:43Z",
+        "2026-12-10T14:29:59Z"
+      ],
+      "pages_sampled": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34
+      ],
+      "by_dex": {
+        "bags-fm": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 1681.86
+        },
+        "meteora-damm-v2": {
+          "category": "amm",
+          "n": 18,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            17.6
+          ],
+          "ge_100_pct": 0,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 91.7,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.01
+        },
+        "meteora-dbc": {
+          "category": "launchpad",
+          "n": 13,
+          "alive_ge_1000": 5,
+          "survival_pct": 38.5,
+          "survival_ci95": [
+            17.7,
+            64.5
+          ],
+          "ge_100_pct": 38.5,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 66.7,
+          "zero_reserve_pct": 61.5,
+          "median_reserve_usd": 0
+        },
+        "orca": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 2260.6
+        },
+        "pump-fun": {
+          "category": "launchpad",
+          "n": 256,
+          "alive_ge_1000": 158,
+          "survival_pct": 61.7,
+          "survival_ci95": [
+            55.6,
+            67.5
+          ],
+          "ge_100_pct": 89.1,
+          "ge_5000_pct": 1.2,
+          "active_h24_pct": 74.4,
+          "zero_reserve_pct": 1.2,
+          "median_reserve_usd": 1268.71
+        },
+        "pumpswap": {
+          "category": "amm",
+          "n": 19,
+          "alive_ge_1000": 5,
+          "survival_pct": 26.3,
+          "survival_ci95": [
+            11.8,
+            48.8
+          ],
+          "ge_100_pct": 26.3,
+          "ge_5000_pct": 26.3,
+          "active_h24_pct": 76.9,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.01
+        },
+        "raydium": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            79.3
+          ],
+          "ge_100_pct": 0,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.01
+        },
+        "raydium-launchlab": {
+          "category": "launchpad",
+          "n": 8,
+          "alive_ge_1000": 2,
+          "survival_pct": 25,
+          "survival_ci95": [
+            7.1,
+            59.1
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 0,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 521.83
+        },
+        "stonkfun": {
+          "category": "launchpad",
+          "n": 3,
+          "alive_ge_1000": 3,
+          "survival_pct": 100,
+          "survival_ci95": [
+            43.8,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 1654.4
+        }
+      }
+    },
+    "d7": {
+      "label": "Day 7",
+      "n": 315,
+      "alive_ge_1000": 157,
+      "survival_pct": 49.8,
+      "survival_ci95": [
+        44.4,
+        55.3
+      ],
+      "ge_100_pct": 64.8,
+      "ge_5000_pct": 1.9,
+      "active_h24_pct": 3.2,
+      "zero_reserve_pct": 3.2,
+      "median_reserve_usd": 805.27,
+      "created_range": [
+        "2026-12-04T13:30:10Z",
+        "2026-12-04T14:29:58Z"
+      ],
+      "pages_sampled": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34
+      ],
+      "by_dex": {
+        "bags-fm": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            79.3
+          ],
+          "ge_100_pct": 0,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 100,
+          "median_reserve_usd": 0
+        },
+        "fluxbeam": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": 0,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 768178.11
+        },
+        "meteora-damm-v2": {
+          "category": "amm",
+          "n": 32,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            10.7
+          ],
+          "ge_100_pct": 0,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 0,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.02
+        },
+        "meteora-dbc": {
+          "category": "launchpad",
+          "n": 9,
+          "alive_ge_1000": 2,
+          "survival_pct": 22.2,
+          "survival_ci95": [
+            6.3,
+            54.7
+          ],
+          "ge_100_pct": 22.2,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 0,
+          "zero_reserve_pct": 77.8,
+          "median_reserve_usd": 0
+        },
+        "meteora-dlmm-pro": {
+          "category": "amm",
+          "n": 3,
+          "alive_ge_1000": 1,
+          "survival_pct": 33.3,
+          "survival_ci95": [
+            6.1,
+            79.2
+          ],
+          "ge_100_pct": 33.3,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.12
+        },
+        "orca": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": 0,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 50724.9
+        },
+        "pump-fun": {
+          "category": "launchpad",
+          "n": 223,
+          "alive_ge_1000": 140,
+          "survival_pct": 62.8,
+          "survival_ci95": [
+            56.3,
+            68.9
+          ],
+          "ge_100_pct": 83.9,
+          "ge_5000_pct": 1.3,
+          "active_h24_pct": 2,
+          "zero_reserve_pct": 0.9,
+          "median_reserve_usd": 1353.84
+        },
+        "pumpswap": {
+          "category": "amm",
+          "n": 38,
+          "alive_ge_1000": 5,
+          "survival_pct": 13.2,
+          "survival_ci95": [
+            5.8,
+            27.3
+          ],
+          "ge_100_pct": 13.2,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 4.2,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.03
+        },
+        "raydium": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": 100,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 5047.47
+        },
+        "raydium-launchlab": {
+          "category": "launchpad",
+          "n": 5,
+          "alive_ge_1000": 5,
+          "survival_pct": 100,
+          "survival_ci95": [
+            56.6,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 33.3,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 1645.69
+        },
+        "stonkfun": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": 0,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 1711.95
+        }
+      }
+    },
+    "d30": {
+      "label": "Day 30",
+      "n": 171,
+      "alive_ge_1000": 93,
+      "survival_pct": 54.4,
+      "survival_ci95": [
+        46.9,
+        61.7
+      ],
+      "ge_100_pct": 59.1,
+      "ge_5000_pct": 7.6,
+      "active_h24_pct": 22.6,
+      "zero_reserve_pct": 0,
+      "median_reserve_usd": 1265.13,
+      "created_range": [
+        "2026-11-10T19:29:10Z",
+        "2026-11-11T14:29:40Z"
+      ],
+      "pages_sampled": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21
+      ],
+      "by_dex": {
+        "bags-fm": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 18425.04
+        },
+        "meteora": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 432506.66
+        },
+        "meteora-damm-v2": {
+          "category": "amm",
+          "n": 3,
+          "alive_ge_1000": 1,
+          "survival_pct": 33.3,
+          "survival_ci95": [
+            6.1,
+            79.2
+          ],
+          "ge_100_pct": 33.3,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 7.67
+        },
+        "meteora-dbc": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 2010.35
+        },
+        "orca": {
+          "category": "amm",
+          "n": 1,
+          "alive_ge_1000": 0,
+          "survival_pct": 0,
+          "survival_ci95": [
+            0,
+            79.3
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 403.05
+        },
+        "pump-fun": {
+          "category": "launchpad",
+          "n": 60,
+          "alive_ge_1000": 55,
+          "survival_pct": 91.7,
+          "survival_ci95": [
+            81.9,
+            96.4
+          ],
+          "ge_100_pct": 98.3,
+          "ge_5000_pct": 6.7,
+          "active_h24_pct": 7.7,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 1707.21
+        },
+        "pumpswap": {
+          "category": "amm",
+          "n": 88,
+          "alive_ge_1000": 26,
+          "survival_pct": 29.5,
+          "survival_ci95": [
+            21,
+            39.8
+          ],
+          "ge_100_pct": 29.5,
+          "ge_5000_pct": 3.4,
+          "active_h24_pct": 33.3,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 0.14
+        },
+        "raydium": {
+          "category": "amm",
+          "n": 11,
+          "alive_ge_1000": 4,
+          "survival_pct": 36.4,
+          "survival_ci95": [
+            15.2,
+            64.6
+          ],
+          "ge_100_pct": 54.5,
+          "ge_5000_pct": 9.1,
+          "active_h24_pct": 33.3,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 433.68
+        },
+        "raydium-clmm": {
+          "category": "amm",
+          "n": 2,
+          "alive_ge_1000": 1,
+          "survival_pct": 50,
+          "survival_ci95": [
+            9.5,
+            90.5
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 50,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 73534.54
+        },
+        "raydium-launchlab": {
+          "category": "launchpad",
+          "n": 2,
+          "alive_ge_1000": 2,
+          "survival_pct": 100,
+          "survival_ci95": [
+            34.2,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 100,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 15745.8
+        },
+        "stonkfun": {
+          "category": "launchpad",
+          "n": 1,
+          "alive_ge_1000": 1,
+          "survival_pct": 100,
+          "survival_ci95": [
+            20.7,
+            100
+          ],
+          "ge_100_pct": 100,
+          "ge_5000_pct": 0,
+          "active_h24_pct": null,
+          "zero_reserve_pct": 0,
+          "median_reserve_usd": 2496.84
+        }
+      }
+    }
+  },
+  "longitudinal": {
+    "pools_with_multiple_observations": 0
+  },
+  "caveats": [
+    "Cross-sectional age bands, not the same cohort followed over time.",
+    "Denominator = pools returned by megafilter; delisted pools are missing, so survival is an upper bound. The day-30 window is exhausted before page 34 while fresh pools number thousands/hour — pool-count decay is itself a survival signal.",
+    "pump.fun reserve clusters near ~$1.3k at every age (bonding-curve virtual-reserve floor), so >=$1k overstates its survival; >=$5k (ge_5000_pct) is the stricter read.",
+    "DEX is where the pool lives now; graduated tokens migrate launchpad -> AMM (e.g. pump.fun -> pumpswap)."
+  ]
+}

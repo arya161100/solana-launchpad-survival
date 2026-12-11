@@ -1,0 +1,13 @@
+{
+  "name": "solana-launchpad-survival",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "snapshot": "node snapshot.mjs",
+    "analyze": "node analyze.mjs"
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchpad Survival Study — Solana</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0e14; --card:#141a26; --ink:#e8ecf4; --mut:#93a0b8; --acc:#3ddc97; --acc2:#ffb454; --line:#24304a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; margin:0 0 8px; }
+  .sub { color:var(--mut); margin:0 0 28px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .card .band { color:var(--mut); font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; }
+  .card .big { font-size:2.2rem; font-weight:700; color:var(--acc); margin:4px 0; }
+  .card .meta { color:var(--mut); font-size:.88rem; }
+  .bar { height:10px; background:#1e2942; border-radius:5px; overflow:hidden; margin:10px 0 4px; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--acc),#2bb3c0); }
+  h2 { margin:36px 0 12px; font-size:1.3rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--mut); font-weight:600; font-size:.85rem; }
+  .tag { font-size:.72rem; padding:2px 7px; border-radius:99px; border:1px solid var(--line); color:var(--mut); }
+  .tag.lp { color:var(--acc2); border-color:var(--acc2); }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; color:var(--mut); }
+  footer { margin-top:40px; color:var(--mut); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Launchpad Survival Study</h1>
+  <p class="sub">Of Solana pools born on launchpads, how many still hold real liquidity
+  (≥ $1,000 reserve) after 1, 7 and 30 days — by launchpad?</p>
+  <div class="cards" id="cards">Loading…</div>
+  <h2>By launchpad / DEX</h2>
+  <div id="tables"></div>
+  <h2>Methodology &amp; limits (read before quoting)</h2>
+  <div class="note" id="method"></div>
+  <footer><span id="attrib">Data by CoinGecko API</span> · <span id="gen"></span><br>
+  Pipeline: <code>node snapshot.mjs</code> → <code>node analyze.mjs</code> → this static page over <code>data/summary.json</code>.</footer>
+</main>
+<script src="data/summary.embed.js"></script>
+<script>
+const BANDS = ["fresh", "d1", "d7", "d30"];
+const fmt = (v) => v == null ? "—" : v.toLocaleString("en-US");
+
+function render(s) {
+  document.getElementById("attrib").textContent = s.attribution || "Data by CoinGecko API";
+  document.getElementById("gen").textContent =
+    `Generated ${s.generated_at} · ${fmt(s.sample.unique_pools)} unique pools sampled`;
+  document.getElementById("method").innerHTML =
+    `<p>${s.methodology}</p><ul>${(s.caveats || []).map(c => `<li>${c}</li>`).join("")}</ul>`;
+
+  document.getElementById("cards").innerHTML = BANDS.filter(b => s.bands[b]).map(b => {
+    const v = s.bands[b];
+    return `<div class="card"><div class="band">${v.label}</div>
+      <div class="big">${v.survival_pct}%</div>
+      <div class="bar"><i style="width:${v.survival_pct}%"></i></div>
+      <div class="meta">${fmt(v.alive_ge_1000)} of ${fmt(v.n)} pools ≥ $1,000 reserve<br>
+      95% CI ${v.survival_ci95.join("–")}% · median reserve $${fmt(v.median_reserve_usd)}<br>
+      ≥ $100: ${v.ge_100_pct}% · ≥ $5,000: ${v.ge_5000_pct}% · $0 reserve: ${v.zero_reserve_pct}%</div></div>`;
+  }).join("");
+
+  document.getElementById("tables").innerHTML = BANDS.filter(b => s.bands[b]).map(b => {
+    const rows = Object.entries(s.bands[b].by_dex)
+      .sort((a, z) => z[1].n - a[1].n)
+      .map(([dex, v]) => `<tr><td>${dex} <span class="tag ${v.category === "launchpad" ? "lp" : ""}">${v.category}</span></td>
+        <td>${fmt(v.n)}</td><td>${v.survival_pct}%</td><td>${v.survival_ci95.join("–")}%</td>
+        <td>${v.ge_100_pct}%</td><td>$${fmt(v.median_reserve_usd)}</td></tr>`).join("");
+    return `<h3>${s.bands[b].label}</h3><table><thead><tr><th>DEX / launchpad</th><th>Pools</th>
+      <th>Survival ≥$1k</th><th>95% CI</th><th>≥$100</th><th>Median reserve</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+  }).join("");
+}
+
+// Prefer fresh summary.json when served over HTTP; embedded copy keeps
+// the page working from file:// and in offline judging.
+if (window.SUMMARY) render(window.SUMMARY);
+fetch("data/summary.json").then(r => r.ok ? r.json() : null).then(s => { if (s) render(s); }).catch(() => {});
+</script>
+</body>
+</html>
