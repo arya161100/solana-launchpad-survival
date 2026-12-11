@@ -1,5 +1,8 @@
 # Launchpad Survival Study — Solana (Long Tail · Analytics, Data & Media)
 
+
+**Live demo:** https://launchpad-survival-production.up.railway.app
+
 **Question:** of Solana pools born on launchpads, how many still hold real
 liquidity (≥ $1,000 reserve) after 1, 7 and 30 days — and does it differ by
 launchpad (pump.fun vs Meteora DBC vs Raydium LaunchLab vs …)?
