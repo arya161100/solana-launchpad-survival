@@ -8,6 +8,7 @@
   },
   "scripts": {
     "snapshot": "node snapshot.mjs",
-    "analyze": "node analyze.mjs"
+    "analyze": "node analyze.mjs",
+    "start": "node server.mjs"
   }
 }
